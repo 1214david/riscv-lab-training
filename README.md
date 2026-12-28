@@ -11,7 +11,7 @@
 ## 1. 系統與版本控制題：Linux Terminal Git 初體驗（含 SSH Key）
 
 ### 1) 預測結果（Prediction）
-- 設定 Ed25519 SSH 金鑰並加入 GitHub 後，從 CentOS 工作站執行 `ssh -T git@github.com` 與 `git push` 時可直接透過金鑰驗證，不需要每次輸入密碼或 Personal Access Token。
+- 設定 Ed25519 SSH 金鑰並加入 GitHub 後，從 CentOS 工作站執行 `ssh -T git@github.com` 與 `git push` 時可直接透過金鑰驗證，不需要每次輸入密碼或 Token。
 
 ### 2) 實測截圖與輸出（Evidence）
 - GitHub Repo 連結：`https://github.com/1214david/riscv-lab-training`
@@ -36,13 +36,27 @@
 - 組語檔大小：`sum_bench_O0.s`（4.6K） vs `sum_bench_O2.s`（3.4K）。
 - 核心加總迴圈組語片段（5～10 行）：
   - `-O0` 片段：
-    ```asm
-    # 在此替換為 sum_bench_O0.s 實際挑出的 5~10 行組語
-    ```
+```asm
+	movq	%rsp, %rbp
+	movq	%rdi, %rax
+	movq	%rsi, %r8
+	movq	%rax, %rsi
+	movq	%rdx, %rdi
+	movq	%r8, %rdi
+	movq	%rsi, -16(%rbp)
+	movq	%rdi, -8(%rbp)
+```
   - `-O2` 片段：
-    ```asm
-    # 在此替換為 sum_bench_O2.s 實際挑出的 5~10 行組語
-    ```
+```asm
+	je	.L4
+	leaq	(%rdi,%rsi,4), %rcx
+	movslq	(%rdi), %rdx
+	addq	$4, %rdi
+	addq	%rdx, %rax
+	cmpq	%rcx, %rdi
+	jne	.L3
+	leaq	(%rdi,%rsi,4), %rcx
+```
 
 ### 3) 觀察與學習心得（Reflection）
 - `-O0` 下 `pointer`（0.181886 s）快於 `index`（0.247593 s），但 `-O2` 下兩者都降到約 0.046 s 左右，效能幾乎一致。
