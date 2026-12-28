@@ -19,7 +19,7 @@
 - 終端機截圖已留存 `ssh -T git@github.com` 與 `git log --oneline` 驗證畫面。
 
 ### 3) 觀察與學習心得（Reflection）
-- 透過終端機搭配 `git status`、`git diff`、`git log --oneline` 追蹤每次修改，能清楚掌握工作區與歷史紀錄的差異，有助於後續專題與實驗室協作。
+- 透過終端機搭配 `git status`、`git diff` 與 `git log --oneline` 追蹤每次修改，能清楚掌握工作區與歷史紀錄的差異，有助於後續專題與實驗室協作。
 
 ---
 
@@ -37,11 +37,11 @@
 - 核心加總迴圈組語片段（5～10 行）：
   - `-O0` 片段：
     ```asm
-    # 這裡放 sum_bench_O0.s 挑出來的 5~10 行組語
+    # 在此替換為 sum_bench_O0.s 實際挑出的 5~10 行組語
     ```
   - `-O2` 片段：
     ```asm
-    # 這裡放 sum_bench_O2.s 挑出來的 5~10 行組語
+    # 在此替換為 sum_bench_O2.s 實際挑出的 5~10 行組語
     ```
 
 ### 3) 觀察與學習心得（Reflection）
