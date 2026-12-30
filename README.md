@@ -14,6 +14,7 @@
 - 設定 Ed25519 SSH 金鑰並加入 GitHub 後，從 CentOS 工作站執行 `ssh -T git@github.com` 與 `git push` 時可直接透過金鑰驗證，不需要每次輸入密碼或 Token。
 
 ### 2) 實測截圖與輸出（Evidence）
+![第一題 SSH 與 git log 驗證截圖](%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-12-30%20205211.png)
 - GitHub Repo 連結：`https://github.com/1214david/riscv-lab-training`
 - 已完成兩次 `README.md` 的 commit 與 push，並使用 `git diff` 檢視修改差異、`git log --oneline` 確認提交紀錄。
 - 終端機截圖已留存 `ssh -T git@github.com` 與 `git log --oneline` 驗證畫面。
@@ -31,7 +32,6 @@
 
 ### 2) 實測截圖與輸出（Evidence）
 ![-O0 與 -O2 實測截圖](w1_sum_bench/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-12-30%20202253.png)
-
 - 實測輸出（`N = 50000000`）：
   - `./bench_O0`：`index sum: 2475133561, time: 0.247593 s`、`pointer sum: 2475133561, time: 0.181886 s`
   - `./bench_O2`：`index sum: 2475133561, time: 0.045973 s`、`pointer sum: 2475133561, time: 0.045678 s`
